@@ -79,6 +79,15 @@ public class TestDataHelper
     }
 
     /// <summary>
+    /// Used to make it easier to create or reference image
+    /// assets in test fixtures.
+    /// </summary>
+    public ImageAssetTestDataHelper ImageAssets()
+    {
+        return new ImageAssetTestDataHelper(_rootServiceProvider);
+    }
+
+    /// <summary>
     /// Used to make it easier to create roles in test fixtures.
     /// </summary>
     public RoleTestDataHelper Roles()
