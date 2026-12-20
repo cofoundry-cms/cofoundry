@@ -91,3 +91,5 @@ appsettings.local.json
 **/App_Data/Files/Other/*
 **/App_Data/Files/Images/*
 
+# macOS
+.DS_Store

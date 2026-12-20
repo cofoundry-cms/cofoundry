@@ -28,7 +28,7 @@ public class AzureBlobDestinationFileStoreService : IDestinationFileStoreService
 
         var blobs = new List<BlobItem>();
 
-        await foreach (var item in container.GetBlobsAsync(BlobTraits.None, BlobStates.None, folderName))
+        await foreach (var item in container.GetBlobsAsync(new GetBlobsOptions { Prefix = folderName }))
         {
             blobs.Add(item);
         }
@@ -43,7 +43,7 @@ public class AzureBlobDestinationFileStoreService : IDestinationFileStoreService
 
         var directories = new List<BlobHierarchyItem>();
 
-        await foreach (var item in container.GetBlobsByHierarchyAsync(BlobTraits.None, BlobStates.None, "/", path))
+        await foreach (var item in container.GetBlobsByHierarchyAsync(new GetBlobsByHierarchyOptions { Delimiter = "/", Prefix = path }))
         {
             if (item.IsPrefix)
             {

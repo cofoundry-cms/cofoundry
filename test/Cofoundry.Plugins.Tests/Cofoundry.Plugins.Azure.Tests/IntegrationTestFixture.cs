@@ -32,7 +32,7 @@ public sealed class IntegrationTestFixture : IAsyncLifetime
     {
         if (string.IsNullOrEmpty(_azureSettings.BlobStorageConnectionString))
         {
-            _azuriteContainer = new AzuriteBuilder()
+            _azuriteContainer = new AzuriteBuilder("mcr.microsoft.com/azure-storage/azurite:3.28.0")
                 .WithCommand("--skipApiVersionCheck")
                 .Build();
             await _azuriteContainer.StartAsync();

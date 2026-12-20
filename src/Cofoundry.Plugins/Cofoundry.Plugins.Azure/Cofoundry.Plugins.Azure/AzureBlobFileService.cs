@@ -124,7 +124,7 @@ public class AzureBlobFileService : IFileStoreService
 
         var blobs = new List<BlobItem>();
 
-        await foreach (var item in container.GetBlobsAsync(BlobTraits.None, BlobStates.None, directoryName))
+        await foreach (var item in container.GetBlobsAsync(new GetBlobsOptions { Prefix = directoryName }))
         {
             blobs.Add(item);
         }

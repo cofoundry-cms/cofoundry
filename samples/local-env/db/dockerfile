@@ -22,7 +22,7 @@ WORKDIR /usr/config
 COPY . /usr/config
 
 # Grant permissions for executable scripts
-RUN chmod +x /usr/config/configure-db.sh
+RUN chmod +x /usr/config/configure-db.sh /usr/config/entrypoint.sh
 
 # Switch back to mssql user and run the entrypoint script
 USER mssql
